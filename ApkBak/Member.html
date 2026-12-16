@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html data-page-node-id="QuEyLbP5IqkJwy4wJUF1QE" lang="zh-CN"><head data-page-node-id="gVKUMF7mnCqX9etPHQJxOJ">
+    <meta data-page-node-id="jfIhvY3AsLBCEYRD1Fx0Cj" charset="UTF-8">
+    <meta data-page-node-id="SC8VVd9puNz5489likhKoM" name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-page-node-id="9yZdcDX3E24tL06RFDCRqk" data-pnid-children="eKgYWwHOgv3EK9g1Ou0ec8">会员服务协议 — Apk导出</title>
+    <style data-page-node-id="SjFYhhMyOtJM5l9vILlh4a" data-pnid-children="oCf53WYg7dtn4gUGLrF7QI">
+        :root {
+            --font-sans: 'Noto Sans SC', 'Noto Sans CJK SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-serif: 'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'SimSun', serif;
+            --bg: #faf8f4;
+            --surface: #ffffff;
+            --accent: #c9a96e;
+            --accent-dark: #a8853a;
+            --text-primary: #1a1a1a;
+            --text-body: #3d3a36;
+            --text-muted: #8a857e;
+            --border: #e8e4dc;
+            --border-light: #f0ece6;
+            --shadow: rgba(26, 26, 26, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text-body);
+            line-height: 1.9;
+            font-size: 15.5px;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Top decorative bar */
+        .top-bar {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark), var(--accent));
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 24px 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.04em;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 0.35s;
+        }
+
+        /* Notice box */
+        .notice {
+            max-width: 720px;
+            margin: 0 auto 12px;
+            padding: 28px 32px;
+            background: linear-gradient(135deg, #fdf9f0 0%, #f9f3e8 100%);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+            font-size: 14px;
+            line-height: 2;
+            color: var(--text-body);
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 0.55s;
+        }
+
+        .notice strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Table of contents */
+        .toc {
+            max-width: 720px;
+            margin: 40px auto 0;
+            padding: 0 24px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 0.65s;
+        }
+
+        .toc-title {
+            font-family: var(--font-serif);
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 24px;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-light);
+            text-decoration: none;
+            color: var(--text-body);
+            transition: color 0.2s ease;
+            font-size: 14px;
+        }
+
+        .toc-item:hover {
+            color: var(--accent-dark);
+        }
+
+        .toc-num {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--accent-dark);
+            min-width: 18px;
+        }
+
+        /* Main content */
+        .content {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px 24px 100px;
+        }
+
+        /* Section */
+        .section {
+            margin-top: 56px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        /* Staggered animation delays for 10 sections */
+        .section:nth-of-type(1) { animation-delay: 0.75s; }
+        .section:nth-of-type(2) { animation-delay: 0.8s; }
+        .section:nth-of-type(3) { animation-delay: 0.85s; }
+        .section:nth-of-type(4) { animation-delay: 0.9s; }
+        .section:nth-of-type(5) { animation-delay: 0.95s; }
+        .section:nth-of-type(6) { animation-delay: 1.0s; }
+        .section:nth-of-type(7) { animation-delay: 1.05s; }
+        .section:nth-of-type(8) { animation-delay: 1.1s; }
+        .section:nth-of-type(9) { animation-delay: 1.15s; }
+        .section:nth-of-type(10) { animation-delay: 1.2s; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-num {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            min-width: 40px;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.02em;
+        }
+
+        /* Subsection */
+        .subsection {
+            margin-top: 28px;
+            margin-bottom: 20px;
+        }
+
+        .subsection-title {
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            padding-left: 14px;
+            border-left: 2px solid var(--accent);
+        }
+
+        /* Paragraphs */
+        .section p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* Lists */
+        .policy-list {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 20px;
+        }
+
+        .policy-list > li {
+            position: relative;
+            padding: 10px 0 10px 24px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .policy-list > li:last-child {
+            border-bottom: none;
+        }
+
+        .policy-list > li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .policy-list.numbered {
+            counter-reset: policy-counter;
+        }
+
+        .policy-list.numbered > li {
+            padding-left: 32px;
+        }
+
+        .policy-list.numbered > li::before {
+            content: counter(policy-counter);
+            counter-increment: policy-counter;
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            background: none;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--accent-dark);
+            top: 12px;
+        }
+
+        /* Emphasis blocks / Highlight boxes */
+        .callout {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .callout.alert {
+            background: #fdfaf5;
+            border-left: 3px solid #d4a359;
+        }
+
+        /* Contact block */
+        .contact-block {
+            margin-top: 28px;
+            padding: 28px 32px;
+            background: linear-gradient(135deg, #1a1815 0%, #2a2520 100%);
+            border-radius: 8px;
+            color: #e8e4dc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-block::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.15), transparent 70%);
+        }
+
+        .contact-block p {
+            margin-bottom: 8px;
+            color: #c8c2b8;
+        }
+
+        .contact-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-email {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 0 0 16px;
+            display: inline-block;
+            border-bottom: 1px dashed rgba(201, 169, 110, 0.4);
+            padding-bottom: 2px;
+        }
+
+        .contact-block .response-note {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .contact-block .response-note strong {
+            color: #e8e4dc;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid var(--border);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .footer .dates {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer .dates strong {
+            color: var(--text-body);
+            font-weight: 500;
+        }
+
+        .footer .copyright {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header {
+                padding: 56px 20px 40px;
+            }
+
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 20px 20px 80px;
+            }
+
+            .section-num {
+                font-size: 26px;
+                min-width: 32px;
+            }
+
+            .section-title {
+                font-size: 17px;
+            }
+
+            .notice {
+                padding: 20px 20px;
+            }
+
+            .contact-block {
+                padding: 24px;
+            }
+
+            .footer .dates {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body data-page-node-id="s7TMYiFWxHIXC4CAHJNdgR">
+
+<header data-page-node-id="0cCAL9YNdiEGjc1OCvJYfe" class="header">
+    <h1 data-page-node-id="FGh4vUWWNmFsHKH48CDnDB">会员服务协议</h1>
+</header>
+
+<div data-page-node-id="q8UEcXAun5lNKCGOe2BZEH" class="notice">
+    <strong data-page-node-id="LGXa38xqw8ktoHjoWstcUC">欢迎使用“Apk导出”（以下简称“本软件”或“本应用”）会员服务，该服务由个人开发者“袁昌杰”（以下简称“我们”）运营。</strong>本协议是您与我们之间就购买、使用本应用永久会员服务所订立的协议。在开通会员前，请务必审慎阅读并充分理解本协议全部内容，特别是以加粗形式提示的免除或限制责任条款、退款条款及设备绑定条款。您点击“立即开通”并完成支付，即表示您已阅读并同意本协议全部内容。如果您不同意本协议，请停止购买及使用会员服务。
+</div>
+
+<nav data-page-node-id="JJFTZ7UsxeHBTfY46nIG1r" class="toc">
+    <div data-page-node-id="F7ub4QdbOBrjWQRaqtSPSM" class="toc-title">目录</div>
+    <div data-page-node-id="kbmsl1vuCTbqPqK9K18l96" class="toc-grid">
+        <a data-page-node-id="39fBrUeF3Eby531KbEBGO1" class="toc-item" href="#s1"><span data-page-node-id="nqbnXqmvFUeD2xOaQjvgwQ" class="toc-num">一</span>会员服务说明</a>
+        <a data-page-node-id="FVQI0jDjxvD5KGwcJJKbwW" class="toc-item" href="#s2"><span data-page-node-id="l1ybCCxo8aJZctYqHmiT3g" class="toc-num">二</span>会员权益</a>
+        <a data-page-node-id="JfToUqcwrElb4cmKrobaSv" class="toc-item" href="#s3"><span data-page-node-id="9KfpD3PChGn2nZqWf6cgXE" class="toc-num">三</span>价格与支付</a>
+        <a data-page-node-id="HZ4daVOvb7XjmUC3qWFMU4" class="toc-item" href="#s4"><span data-page-node-id="xVaG64DBOBKiSdO0uX5Igk" class="toc-num">四</span>生效时间与有效期</a>
+        <a data-page-node-id="daBNfU2PIVv5uS9ZeuFqFo" class="toc-item" href="#s5"><span data-page-node-id="ftaO6UUzso4rBXGCUYfG21" class="toc-num">五</span>设备绑定与会员找回</a>
+        <a data-page-node-id="pbTIFfVf1NOaNAW5YIvXdS" class="toc-item" href="#s6"><span data-page-node-id="30teCWnIqtWCUfXPXwTLl4" class="toc-num">六</span>会员使用规则</a>
+        <a data-page-node-id="CA7PN3PAn33HKueEdOj74U" class="toc-item" href="#s7"><span data-page-node-id="m7eFuEadG3PG4TxkC3cSmX" class="toc-num">七</span>退款政策</a>
+        <a data-page-node-id="1dgeJ5UN5GozhikC9s6wGk" class="toc-item" href="#s8"><span data-page-node-id="Cq5ORbTmp5rRZ4ya0IierQ" class="toc-num">八</span>知识产权声明</a>
+        <a data-page-node-id="hSMqnKBG7hpg59eeDF43Jp" class="toc-item" href="#s9"><span data-page-node-id="UrpQNJ5ZRDAsw8Bd3xjAP8" class="toc-num">九</span>服务的变更与争议解决</a>
+        <a data-page-node-id="giI1pO0aFISC2fqCYijCDa" class="toc-item" href="#s10"><span data-page-node-id="umi2akJoXwADNSQlSMibJL" class="toc-num">十</span>如何联系我们</a>
+    </div>
+</nav>
+
+<main data-page-node-id="FEINKRt8yjJDRwylYTcvsv" class="content">
+
+    <section data-page-node-id="WH8poRlKYUHETRaVDGx71C" class="section" id="s1">
+        <div data-page-node-id="mTyUMOxAIWuhTtotBXknE4" class="section-header">
+            <div data-page-node-id="bjoSuY12WFt5WH4ko8qcuO" class="section-num">01</div>
+            <h2 data-page-node-id="4p0FvrYB3gkbKhWxplyMXz" class="section-title">会员服务说明</h2>
+        </div>
+        <p data-page-node-id="HN5iDuOzEFoQEz98ZKynSF">1、Apk导出会员服务规则（以下简称“本规则”）适用于本应用会员服务（以下简称“本服务”）。您订购会员服务前，应充分阅读本规则；您的订阅行为即视为您对本规则的确认。</p>
+        <p data-page-node-id="Aw6t8cp5G3AvurMTTedpUF">2、若您未满 18 周岁，应在父母或其他监护人的同意和指导下使用本服务。</p>
+        <p data-page-node-id="P4ZuaqKHRtvkFj2gRZzK8o">3、我们有权根据实际的运营情况、法律法规及政策等原因对本规则进行修订，并在应用内自行更新，建议您及时查看修订的版本。您继续使用的行为，视为对本规则及其修订版本的确认和同意。</p>
+        <p data-page-node-id="rdmvvSGJWwjN32oustF7mr">4、收费标准由我们结合运营成本、市场策略等因素确定，并在支付页面展示；价格调整的具体规则见本协议第三条。</p>
+        <p data-page-node-id="WWAh5n3kd9aKYRAoP8CI2B">5、本应用会员身份说明：</p>
+        <ul data-page-node-id="uE9MHuFVgx4q2leUxrG4kk" class="policy-list">
+            <li data-page-node-id="Cs8FJrTFYElg4iyTEdFBP7"><strong data-page-node-id="CuxqH5GVkElvTYqVA5h6NH">永久会员</strong>：通过支付宝一次性付费购买，购买后长期有效（以服务端会员记录为准），具体权益见本协议第二条。</li>
+        </ul>
+        <p data-page-node-id="zRebq9Xgb4AEB67QM0m28Q">6、本协议是《服务条款》《隐私政策》的补充协议，是上述协议不可分割的组成部分，与其具有同等法律效力；本协议与上述协议冲突的，以本协议为准，本协议未约定事项适用上述协议的规定。</p>
+        <p data-page-node-id="CDcUWvDmZ72qte5Lb29z1A">7、会员服务属于本应用内的虚拟服务，不涉及实物交付。会员身份仅用于解锁本应用内的相应功能，不构成对第三方应用、第三方内容或第三方服务的任何授权。本应用内提供的所有虚拟商品仅供购买者个人使用，不得用于商业、盈利等用途，不得二次上传或转售；如有违反，我们保留追究相关行为人法律责任的权利。</p>
+    </section>
+
+    <section data-page-node-id="Hsg1PzsH7mf4XUbdVeNGxw" class="section" id="s2">
+        <div data-page-node-id="k8xj1VpCTgpgLuRUs8wYsC" class="section-header">
+            <div data-page-node-id="yzzcy2xrGUqMy2toXnFv8t" class="section-num">02</div>
+            <h2 data-page-node-id="NCzt2tpUGH47JpTVaPLPWd" class="section-title">会员权益</h2>
+        </div>
+        <p data-page-node-id="dvaKHRHtPJHmtS5lqRalBo">1、在会员有效期内，您可使用本条列明的会员权益。权益内容可能随产品更新调整；涉及实质性减损的调整，我们将以显著方式提示，必要时再次征得您的同意。</p>
+        <p data-page-node-id="VRmlrQ7RdOeCrKrUubgZ1d">2、在会员有效期内，您可享受以下权益（实际可用的权益以开通页面及本应用内实时展示为准）：</p>
+        <ul data-page-node-id="UNpeybmbovesodbf49roJI" class="policy-list numbered">
+            <li data-page-node-id="LFrARVYyXmVUSIDGAKZ8OO">批量导出 APK：一次选择并导出多个已安装应用。</li>
+            <li data-page-node-id="iRFoCnAzUaGXzD01OtuYaj">不限次导出与分享：非会员的每日免费额度以应用内展示为准。</li>
+            <li data-page-node-id="yOiEKfammQK3QzijDAM622">提取应用图标：将任意已安装应用的高清图标保存为本地 PNG 图片。</li>
+            <li>后续上线并标注为会员专享的其他功能。</li>
+        </ul>
+        <p data-page-node-id="3C9rjsyHlLCVquGEgBzlhd">3、标注“开发中/即将上线”的权益将在对应功能实际提供后生效，具体上线时间以应用内展示为准，不因上线时间调整而延长或补偿会员期限。我们可能根据产品运营情况新增、调整会员权益，调整不影响您已购买会员的核心权益（批量导出、不限次导出与分享、提取应用图标）。</p>
+        <p data-page-node-id="qS5cMPenjXN7urcQi7NNvf">4、会员服务内容仅供您个人使用，不得用于商业、盈利等用途，不得二次上传或转售。</p>
+    </section>
+
+    <section data-page-node-id="ezNUjkZBv6OFz2pdwFfwe6" class="section" id="s3">
+        <div data-page-node-id="PG2cMSfDh6zqcRMUfyHvx8" class="section-header">
+            <div data-page-node-id="fM1Ng4CJ52iRU0gdqeKnC0" class="section-num">03</div>
+            <h2 data-page-node-id="qOLny4jY9Efxkv04OzzqH6" class="section-title">价格与支付</h2>
+        </div>
+        <p data-page-node-id="SqLcIPTOD9PnN3A47W1EyO">1、永久会员的具体价格以应用内支付页面实时展示的金额为准。收费标准由我们根据运营成本、市场策略等因素综合决定（调整包括但不限于涨价、促销等），价格发生变化的，以应用内公示的现时有效价格为准；不同时间、不同渠道的价格差异不构成对已购买用户的价格保护承诺。您继续操作（包括但不限于点击同意、继续购买或完成支付）即视为您已知悉并同意变更后的收费标准。</p>
+        <p data-page-node-id="yJH6ftAXrrpVRvrx3sm8Mm">2、本应用会员服务通过支付宝完成支付。支付过程由支付宝提供，您需遵守支付宝的相关服务协议。我们不会收集、存储您的银行卡号、支付密码等支付敏感信息。</p>
+        <div data-page-node-id="bIEg9OUeaTnAdxolv1YGJt" class="callout alert">
+            <p data-page-node-id="V49gwZcQsIp4E8EZDrDm9U"><strong data-page-node-id="XHvkK9fpzy02L5mnEPw3d7">请您在支付前确认：</strong>页面展示的价格、会员类型（永久会员）与权益内容均为您所需，且您已阅读并同意本协议。您在进行任何支付时，应确认所支付会员的时长、价格等信息与预期一致。</p>
+        </div>
+        <div data-page-node-id="DPNphvOcymr9FWdOszPcCp" class="subsection">
+            <h3 data-page-node-id="fKxqeIdw8Vk3IK0dOnV0ie" class="subsection-title">未成年人购买特别条款</h3>
+            <p data-page-node-id="SLzrDMYGGzvULLfAagUhqZ">3.1 若您<strong data-page-node-id="XG9HSOBa5dkFyZLducdwA9">未满 18 周岁</strong>，不得独立购买会员服务。您应在监护人陪同下阅读本协议，并由监护人通过其本人支付账户完成付款，方视为监护人同意。</p>
+            <p data-page-node-id="2uMtV0nECY7B8btOZDOt3z">3.2 若您<strong data-page-node-id="BcPECjHf8YoTmDeK8CFtAf">已满 8 周岁但未满 18 周岁</strong>，使用本服务应事先取得监护人同意；请勿使用未经监护人授权的支付方式完成付款。</p>
+            <p data-page-node-id="0pGQeQHDXpIEBttVUgh83k">3.3 若我们发现未成年人未经监护人同意购买会员，我们将配合监护人依法处理，并根据核实情况协商退款或调整会员状态。</p>
+        </div>
+    </section>
+
+    <section data-page-node-id="Nd0NoHC6RiGj6zpDVxKEEE" class="section" id="s4">
+        <div data-page-node-id="HKklqrMk2eYkFcc7DZXORC" class="section-header">
+            <div data-page-node-id="e37N33AIzaJgSZyLJxkEqS" class="section-num">04</div>
+            <h2 data-page-node-id="24ScHX1VFL84CkZHqtIcSh" class="section-title">生效时间与有效期</h2>
+        </div>
+        <p data-page-node-id="KmZD1sLJ78j8i9vE7mGDCk">1、永久会员在支付成功并经服务端确认后自动生效，无需您进行额外操作。若支付成功但会员状态未及时更新，您可重新进入会员页面触发同步，或通过本协议第十条的方式联系我们处理。</p>
+        <p data-page-node-id="ElsCWJ5BhlIUNGjWUWhHGx">2、本应用为安卓平台应用，会员服务<strong data-page-node-id="DevFcJnlzNpe7pINBe8lzD">暂无自动续订</strong>。永久会员为一次性买断，支付成功后长期有效，不会自动扣费或重复收费；如未来新增自动续订类服务，我们将在支付页面显著位置另行提示并另行取得您的同意。</p>
+    </section>
+
+    <section data-page-node-id="DEGQcMg49ZXxTFXPvIRxbB" class="section" id="s5">
+        <div data-page-node-id="w5Hz3ak9DB0VcgQFifpYxm" class="section-header">
+            <div data-page-node-id="cixSyNQn8TRdx2UKPg2rkt" class="section-num">05</div>
+            <h2 data-page-node-id="2HDXPr3WSzLb427LLhRkv3" class="section-title">设备绑定与会员找回</h2>
+        </div>
+        <p data-page-node-id="NjB4szdJRRUJHfjBDTS96m">1、<strong data-page-node-id="QySl3LMVDfIeSrQdlLICsS">本应用的永久会员与购买时使用的设备绑定，绑定依据为设备标识符（AndroidID）。</strong>恢复出厂设置、更换设备、刷机或系统重装等导致标识符变更时，原会员状态可能无法自动同步；跨设备迁移目前不支持，如需在新设备使用，需重新购买。</p>
+        <p data-page-node-id="qTJpX8K96JeKZ9gCXSt8Cz">2、若您在同一设备上因卸载重装导致会员失效，可先重新进入会员页面尝试同步；同步仍失败时，请通过本协议第十条提供购买订单信息，我们将在核实后协助恢复。</p>
+        <p data-page-node-id="PqJ9oh4ucr80hQ5pkSLE6P">3、会员权益仅对在官方授权渠道下载的本应用生效。因您未更新至最新版本、使用与本应用不兼容的设备或系统导致会员功能无法正常使用的，我们不承担相应责任，也不接受以此为由发起的退款申请。</p>
+        <p data-page-node-id="JH6ppDdHvlm2QdqahJnS8d">4、本应用目前为安卓平台应用，会员服务仅在安卓端提供；如未来上线其他平台，会员权益是否互通将另行说明。</p>
+    </section>
+
+    <section data-page-node-id="fsodPvb7wkVmZJrGdSoSvo" class="section" id="s6">
+        <div data-page-node-id="Shr0mKK6ZHWmpMv5CHGt3r" class="section-header">
+            <div data-page-node-id="KQA3c7mqkxDmTN18uaI21v" class="section-num">06</div>
+            <h2 data-page-node-id="7GjPdVSmKJ7b42zIaOHFev" class="section-title">会员使用规则</h2>
+        </div>
+        <p data-page-node-id="9eybwRsxMUC6ckwLpRYlEy">1、会员服务仅限购买者本人在绑定设备上使用。会员权益不能在设备或用户之间转移，禁止赠与、借用、租用、转让或售卖；否则我们有权在未经通知的情况下取消相关会员资格，由此产生的损失由您自行承担。</p>
+        <p data-page-node-id="IMP0MJyOK9Bxa0WVfHdxoM">2、禁止私下有偿或无偿转让会员资格或绑定设备的使用权，以免产生纠纷。您应自行承担因违反此要求而导致的任何损失，同时我们保留追究相关行为人法律责任的权利。</p>
+        <p data-page-node-id="QfKAQ5D5BZ6FsfczEuSmwd">3、我们提供的会员服务内容不得用于商业、盈利等用途，不得二次上传或转售；如有违反，我们保留追究相关行为人法律责任的权利。</p>
+    </section>
+
+    <section data-page-node-id="eCLloewPZy4AoWMPiACU8U" class="section" id="s7">
+        <div data-page-node-id="PiIvoI87tBDOqMTGaA7bEa" class="section-header">
+            <div data-page-node-id="ztAEw5NoVCvgw9iB9h0GDa" class="section-num">07</div>
+            <h2 data-page-node-id="MYZvccirm3PJqz15pEdyR8" class="section-title">退款政策</h2>
+        </div>
+        <p data-page-node-id="M3IvwGLQyiUboho31mYtht">1、用户在本应用内进行任何支付时，应当确认自己所支付会员的时长、价格等信息与预期一致。我们原则上不受理由于用户个人原因（如购买意向变更、操作失误、价格计算错误等）发起的退款申请。</p>
+        <p data-page-node-id="q8tHX67JoHWlaeB4JuHp7A">2、<strong data-page-node-id="stp0U4rHyoIIFj7C7FXq8s">费用特别说明：</strong>会员服务为虚拟商品，会员费用为购买会员服务的对价，不属于预付款、存款、定金或储蓄性质。由于会员权益在开通后即时生效，除本协议约定、法律规定或我们另有承诺的情形外，已开通的会员服务不支持退款。若因我们的原因导致您已购买的会员权益无法使用，且经核实无法修复，我们将根据实际情况提供补发、延长会员期限或退款等补救方案。</p>
+        <p data-page-node-id="aQ4sSYfmBhoxZmoBQaQSda">3、请您在购买前充分试用免费功能、确认设备兼容性并审慎决定。法律法规对退款另有强制性规定的，从其规定。</p>
+    </section>
+
+    <section data-page-node-id="3NyAHSBCShnAVCuom8VMl3" class="section" id="s8">
+        <div data-page-node-id="xFQe3aB5wDEKuyPFxMj22Q" class="section-header">
+            <div data-page-node-id="NTZGtonpBSatHVDXn2U0KN" class="section-num">08</div>
+            <h2 data-page-node-id="eT3UyEEhBLd2mDHfAbKCeq" class="section-title">知识产权声明</h2>
+        </div>
+        <p data-page-node-id="faE6sTMFKnPVrklYcEddgd">1、本应用软件（包括但不限于源代码、目标代码、界面设计、图标、文档及衍生作品等）的著作权及相关知识产权均归我们或合法授权方所有。本协议仅授予您个人、非商业、不可转让的有限使用权，您不享有所有权。</p>
+        <p data-page-node-id="OMef9pLa0BVkUUi43Gxq7j">2、未经我们事先书面许可，您不得对本应用或其任何部分实施下列行为：</p>
+        <ul data-page-node-id="PDB66NAfeC6PdONpVRzY2g" class="policy-list numbered">
+            <li data-page-node-id="Yty4mVWRuYG9h3lnE7HHbF">复制、修改、改编、翻译、创作衍生作品（为个人使用目的在本设备上安装、备份除外）；</li>
+            <li data-page-node-id="AjygbhtNtBEN3CCKujSAI9">以出售、出租、出借、赠与或其他方式向任何第三方提供软件或软件使用权；</li>
+            <li data-page-node-id="OFQfpBnt72ZtPHE0c7RFEI">通过信息网络传播、提供镜像站点下载、发布至公共网络；</li>
+            <li data-page-node-id="FER0rBuuPmH4XxWVZxCIyW">对软件进行反编译、反汇编、反向工程，或以其他方式试图发现源代码（法律明确允许的兼容、研究目的除外，但由此获得的任何信息不得用于商业目的或向第三方披露）；</li>
+            <li data-page-node-id="n0HckHgGJTVFrkOpLlIXlE">删除、篡改、遮盖软件中的著作权标识、商标、权利管理电子信息；</li>
+            <li data-page-node-id="e0lgLideLdWPRrDI13oIGz">避开、破坏或干扰我们为保护知识产权而采取的技术措施（包括但不限于加密、授权验证、数字水印、访问控制等）。</li>
+        </ul>
+        <p data-page-node-id="zUtBf3wppnEmlzxgG93CIA">3、为个人使用之目的，您有权在合理范围内对本软件进行安装、备份及必要的兼容性调整，但不得超出本协议授权范围，且不得向任何第三方提供修改后的软件。</p>
+        <p data-page-node-id="YzU7aqfK4JuIRfoT7G306M">4、您违反本条规定的，我们有权立即终止您的会员服务、取消会员资格且不予退款，并保留追究您民事赔偿及刑事责任的权利。若您的行为给我们造成损失（包括直接损失、维权合理费用），您应予以全额赔偿。</p>
+    </section>
+
+    <section data-page-node-id="yL19uPlUKBTdbc8G7yRSTi" class="section" id="s9">
+        <div data-page-node-id="lzrKmKZLyRsj8x1ozyOqU4" class="section-header">
+            <div data-page-node-id="nmWxyUcESGMmaIyZqYn44S" class="section-num">09</div>
+            <h2 data-page-node-id="2AaDNETslAeHN4YZMDrtJd" class="section-title">服务的变更与争议解决</h2>
+        </div>
+        <p data-page-node-id="hwwLgrdtvoYHxzMk1JSZg2">1、根据互联网的发展和有关法律、法规及规范性文件的变化，或者因业务发展需要，我们有权对本协议的条款作出修改或变更。一旦本协议的内容发生变动，我们将直接在本应用内或官方网站上公布修改后的内容，该公布行为视为已通知您修改内容。涉及价格、会员权益实质性减损或争议解决方式的变更，我们将以显著方式提示，必要时再次征得您的同意。</p>
+        <p data-page-node-id="AQftByGeeJB8bWkBXCkoLI">2、如果不同意我们对本协议相关条款所做的修改，您有权并应当停止使用本应用。如果您继续使用本应用，则视为您接受我们对本协议相关条款所做的修改。</p>
+        <p data-page-node-id="iP0EjTyVTBRjDFBVUnXkhy">3、因系统维护、升级、不可抗力、网络故障、第三方服务（如支付、应用分发平台）调整等原因，会员服务可能出现短暂中断。我们将尽合理努力尽快恢复；如中断影响您已付费权益的实际使用，我们将根据实际情况相应延长会员期限或提供其他合理补救。</p>
+        <p data-page-node-id="bU7hKNBfTZu0IaKPIU2Dxh">4、若您通过技术手段篡改会员状态、绕过支付流程、破解或反向工程本应用，我们有权在不另行通知的情况下终止您的会员资格，且不予退款，并保留追究法律责任的权利。</p>
+        <p>5、本协议适用中华人民共和国大陆地区法律。因本协议产生的争议，双方应友好协商解决；协商不成的，任何一方均可向被告住所地或消费者住所地有管辖权的人民法院提起诉讼。</p>
+    </section>
+
+    <section data-page-node-id="1kGBPtifEATJ75vdKuXr8A" class="section" id="s10">
+        <div data-page-node-id="LgyQ91mGJRAltQMvGICshx" class="section-header">
+            <div data-page-node-id="RLGZCUKIryG6Au1vydHdNl" class="section-num">10</div>
+            <h2 data-page-node-id="Us6dTTqSjO8qCKj79313hv" class="section-title">如何联系我们</h2>
+        </div>
+        <div data-page-node-id="JuQGKQK2EOuDxL2RKjWZMy" class="contact-block">
+            <p data-page-node-id="cGFSjgrTacYYNJf3uQhh0I">如在购买会员时有任何疑问，或对会员服务、订单状态、会员找回及本协议有任何问题，欢迎通过以下邮箱与我们联系：</p>
+            <div data-page-node-id="SxUOI1jHz1Up3DQF5Ilvjd" class="contact-email">xiy9736@outlook.com</div>
+            <p data-page-node-id="ARlbT13BMjz3dGi7wiGP4e" class="response-note">为便于核实，请在邮件中提供购买订单号、购买时间及设备信息。我们通常会在 <strong data-page-node-id="3Ei8LEW9D35Eq7bsXX6NdI">3 个工作日内</strong>回复。感谢您对本产品的支持与信任。</p>
+        </div>
+    </section>
+
+</main>
+
+<footer data-page-node-id="Jmk155sZDhoVmgDTb24YPz" class="footer">
+    <div data-page-node-id="5TNb4dEpb0OubBdtnYiBY9" class="dates">
+        <span data-page-node-id="h82atxYHdiZADP1zUQaMaW"><strong data-page-node-id="mOc5jpmIICSpLyVCJlKBwb">更新日期</strong> 2026-12-15</span>
+        <span data-page-node-id="zQ0983B3TQZQj2yZtHsmlv"><strong data-page-node-id="gRNVbJ2jFd4ex9PoHerSaD">生效日期</strong> 2026-12-15</span>
+    </div>
+    <div data-page-node-id="BSxCFHsQxjPwRVblWAsUuf" class="copyright">Apk导出 · 袁昌杰</div>
+</footer>
+
+
+
+</body></html>
